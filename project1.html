@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechMart - Electronics Search Results</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f1111;
+    }
+
+    /* Header */
+    .header {
+      background-color: #131921;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: #ff9900;
+    }
+
+    .search-bar {
+      display: flex;
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      outline: none;
+    }
+
+    .search-bar button {
+      background-color: #febd69;
+      border: none;
+      padding: 0 18px;
+      border-radius: 0 4px 4px 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .header-cart {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Sub-header Result Bar */
+    .result-bar {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      background-color: #fafafa;
+    }
+
+    .result-bar select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background-color: #f0f2f2;
+    }
+
+    /* Main Layout: Sidebar + Listings */
+    .container {
+      display: flex;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      gap: 24px;
+    }
+
+    /* Sidebar Filters */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      border-right: 1px solid #e7e7e7;
+      padding-right: 20px;
+    }
+
+    .filter-group {
+      margin-bottom: 22px;
+    }
+
+    .filter-group h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #0f1111;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .filter-group input[type="checkbox"],
+    .filter-group input[type="radio"] {
+      margin-right: 6px;
+    }
+
+    .star-filter {
+      color: #ffa41c;
+      font-size: 14px;
+    }
+
+    /* Product Listings */
+    .listings {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .product-row {
+      display: flex;
+      border: 1px solid #e7e7e7;
+      border-radius: 6px;
+      padding: 16px;
+      gap: 20px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .product-row:hover {
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-img {
+      width: 220px;
+      height: 180px;
+      flex-shrink: 0;
+      background-color: #f7f7f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #e67a00;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    .product-title {
+      font-size: 18px;
+      font-weight: normal;
+      color: #0f1111;
+      text-decoration: none;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .product-title:hover {
+      color: #c7511f;
+    }
+
+    .rating {
+      color: #ffa41c;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .rating span {
+      color: #007185;
+      font-size: 13px;
+      margin-left: 4px;
+    }
+
+    .price-block {
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .mrp {
+      font-size: 13px;
+      color: #565959;
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    .discount {
+      font-size: 13px;
+      color: #cc0c39;
+      margin-left: 6px;
+      font-weight: bold;
+    }
+
+    .delivery {
+      font-size: 13px;
+      color: #0f1111;
+      margin-bottom: 12px;
+    }
+
+    .delivery strong {
+      color: #007600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cart {
+      background-color: #ffd814;
+      border: 1px solid #fcd200;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-cart:hover {
+      background-color: #f7ca00;
+    }
+
+    .btn-buy {
+      background-color: #ffa41c;
+      border: 1px solid #ff8f00;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-buy:hover {
+      background-color: #fa8900;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #232f3e;
+      color: #ffffff;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+      font-size: 13px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e7e7e7;
+        padding-bottom: 15px;
+      }
+      .product-row {
+        flex-direction: column;
+      }
+      .product-img {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#" class="brand">Tech<span>Mart</span></a>
+    <form class="search-bar">
+      <input type="text" value="Laptops & Accessories" />
+      <button type="submit">Search</button>
+    </form>
+    <a href="#" class="header-cart">Cart (2)</a>
+  </header>
+
+  <!-- Result Info Bar -->
+  <div class="result-bar">
+    <span>1–4 of 240 results for <strong>"Laptops & Accessories"</strong></span>
+    <div>
+      <label for="sort">Sort by: </label>
+      <select id="sort">
+        <option>Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Avg. Customer Review</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <div class="filter-group">
+        <h3>Delivery</h3>
+        <label><input type="checkbox" checked /> Get It Today</label>
+        <label><input type="checkbox" /> Free Delivery</label>
+      </div>
+
+      <div class="filter-group">
+        <h3>Customer Review</h3>
+        <label><input type="radio" name="rating" /> <span class="star-filter">★★★★☆</span> & Up</label>
+        <label><input type="radio" name="rating" /> <span class="star-filter">★★★☆☆</span> & Up</label>
+      </div>
+
+      <div class="filter-group">
+        <h3>Brand</h3>
+        <label><input type="checkbox" /> ApexTech</label>
+        <label><input type="checkbox" /> NovaBook</label>
+        <label><input type="checkbox" /> AeroGear</label>
+        <label><input type="checkbox" /> CoreLine</label>
+      </div>
+
+      <div class="filter-group">
+        <h3>Price Range</h3>
+        <label><input type="checkbox" /> Under ₹2,000</label>
+        <label><input type="checkbox" /> ₹2,000 – ₹10,000</label>
+        <label><input type="checkbox" /> ₹10,000 – ₹50,000</label>
+        <label><input type="checkbox" /> Over ₹50,000</label>
+      </div>
+    </aside>
+
+    <!-- Product Listings -->
+    <main class="listings">
+      <article class="product-row">
+        <div class="product-img">
+          <img src="https://via.placeholder.com/300x200/131921/ffffff?text=NovaBook+Pro+14" alt="NovaBook Pro 14" />
+        </div>
+        <div class="product-details">
+          <div>
+            <span class="badge">Best Seller</span>
+            <a href="#" class="product-title">NovaBook Pro 14" Ultrabook — 16GB RAM, 512GB SSD, Full HD IPS Display (Silver)</a>
+            <div class="rating">★★★★★ <span>4,321</span></div>
+            <div class="price-block">
+              <span class="price">₹54,990</span>
+              <span class="mrp">₹72,990</span>
+              <span class="discount">(25% off)</span>
+            </div>
+            <div class="delivery"><strong>FREE Delivery</strong> by Tomorrow</div>
+          </div>
+          <div class="actions">
+            <button class="btn-cart">Add to Cart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-row">
+        <div class="product-img">
+          <img src="https://via.placeholder.com/300x200/232f3e/ffffff?text=Ergonomic+Mouse" alt="Wireless Ergonomic Mouse" />
+        </div>
+        <div class="product-details">
+          <div>
+            <a href="#" class="product-title">ApexTech Wireless Ergonomic Mouse with Dual Bluetooth & Silent Clicks</a>
+            <div class="rating">★★★★☆ <span>1,890</span></div>
+            <div class="price-block">
+              <span class="price">₹1,199</span>
+              <span class="mrp">₹1,999</span>
+              <span class="discount">(40% off)</span>
+            </div>
+            <div class="delivery"><strong>FREE Delivery</strong> on orders over ₹499</div>
+          </div>
+          <div class="actions">
+            <button class="btn-cart">Add to Cart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-row">
+        <div class="product-img">
+          <img src="https://via.placeholder.com/300x200/007185/ffffff?text=Laptop+Stand" alt="Aluminum Laptop Stand" />
+        </div>
+        <div class="product-details">
+          <div>
+            <span class="badge">Limited Time Deal</span>
+            <a href="#" class="product-title">AeroGear Adjustable Aluminum Laptop Stand — Foldable & Ventilated Desk Riser</a>
+            <div class="rating">★★★★★ <span>942</span></div>
+            <div class="price-block">
+              <span class="price">₹899</span>
+              <span class="mrp">₹1,799</span>
+              <span class="discount">(50% off)</span>
+            </div>
+            <div class="delivery"><strong>FREE Delivery</strong> by Tomorrow</div>
+          </div>
+          <div class="actions">
+            <button class="btn-cart">Add to Cart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-row">
+        <div class="product-img">
+          <img src="https://via.placeholder.com/300x200/37475a/ffffff?text=USB-C+Hub" alt="7-in-1 USB-C Hub" />
+        </div>
+        <div class="product-details">
+          <div>
+            <a href="#" class="product-title">CoreLine 7-in-1 USB-C Hub Adapter with 4K HDMI, SD Card Reader & 100W PD</a>
+            <div class="rating">★★★★☆ <span>615</span></div>
+            <div class="price-block">
+              <span class="price">₹1,649</span>
+              <span class="mrp">₹2,499</span>
+              <span class="discount">(34% off)</span>
+            </div>
+            <div class="delivery"><strong>FREE Delivery</strong> on orders over ₹499</div>
+          </div>
+          <div class="actions">
+            <button class="btn-cart">Add to Cart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 TechMart Electronics. Demo search results layout built with HTML & CSS.
+  </footer>
+
+</body>
+</html>
